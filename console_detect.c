@@ -27,11 +27,14 @@ static ResolutionMap resolution_map[] = {
     {"320p",   480,  320},
     {"480p",   640,  480},
     {"540p",   720,  540},
+    {"600p",   1024, 600},
     {"720p",   720, 720},
     {"768p",   1024, 768},
     {"800p480", 800, 480},
     {"854p480", 854, 480},
     {"720p1280", 1280, 720},
+    {"960p720", 960, 720},
+    {"960p544", 960, 544},
     {NULL, 0, 0}
 };
 
@@ -158,14 +161,13 @@ static DeviceConfig device_configs[] = {
     {"rg43v",     "768p",   "dual",   "mode",   0,     "mcu_led",  "auto",    "adc", 1},
     {"rg52mini",  "720p1280","dual",  "mode",   90,    "mcu_led",  "auto",    "adc", 1},
     /*==================  rk3566  ===================================*/
-    {"rg353m",    "480p1280",   "dual",     "mode", 0,     "unsupported","auto", "gpio", 1},
-    {"rg353v",    "480p1280",   "dual",     "mode", 0,     "unsupported","auto", "gpio", 1},
-    {"rg503",     "544p1280",   "dual",     "thumbr", 0,   "unsupported","auto", "gpio", 1},
-    {"rk2023",    "480p1280",   "dual",     "thumbr", 0,     "unsupported","auto", "gpio", 1},
-    {"rgb30",     "720p1280",   "dual",     "thumbr", 0,     "unsupported","auto", "gpio", 1},
-    {"rgb20pro",  "600p1280",   "dual",     "thumbr", 0,     "unsupported","auto", "gpio", 1},
-    {"rg353m",    "480p1280",   "dual",     "mode", 0,     "unsupported","auto", "gpio", 1},
-    {"miniloong", "720p1280",   "single",   "mode", 270,   "gpio","auto",        "gpio", 1},
+    {"miniloong", "960p720",    "single",   "mode", 270,   "gpio","auto",        "gpio", 1},
+    {"rg353m",    "480p",       "dual",     "mode", 0,     "unsupported","auto", "gpio", 1},
+    {"rg353v",    "480p",       "dual",     "mode", 0,     "unsupported","auto", "gpio", 1},
+    {"rg503",     "960p544",    "dual",     "thumbr", 0,   "unsupported","auto", "gpio", 1},
+    {"rgb30",     "720p",       "dual",     "thumbr", 0,   "unsupported","auto", "gpio", 1},
+    {"rgb20pro",  "600p",       "dual",     "thumbr", 0,   "unsupported","auto", "gpio", 1},
+    {"rk2023",    "480p",       "dual",     "thumbr", 0,   "unsupported","auto", "gpio", 1},
     /*==================  fallback  ===================================*/
     {"r36s",      "480p",   "dual",   "happy5", 0,    "unsupported","auto",    "gpio", 0},
     {NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0}
@@ -275,6 +277,14 @@ static DtbMap dtb_mapping[] = {
     {"rk3562-rg52mini.dtb",               "rg52mini"},
     {"rk3562-rg43h.dtb",                  "rg43h"},
     {"rk3562-rg43v.dtb",                  "rg43v"},
+    /*==================  3566  =====================================*/
+    {"rk3566-353m.dtb",                  "rg353m"},
+    {"rk3566-353v.dtb",                  "rg353v"},
+    {"rk3566-503.dtb",                   "rg503"},
+    {"rk3566-rk2023.dtb",                "rk2023"},
+    {"rk3566-rgb30.dtb",                 "rgb30"},
+    {"rk3566-rgb20pro.dtb",              "rgb20pro"},
+    {"rk3566-miniloong.dtb",             "miniloong"},
     {NULL, NULL}
 };
 
@@ -559,9 +569,9 @@ static int read_os_version(char *os_version, size_t max_len) {
                 
                 /* 如果是 Ubuntu 19.10 输出 ArkOS4Clone，Debian 13 输出 dArkOS4Clone，否则输出 NULL */
                 if (strcmp(os_version, "Ubuntu 19.10") == 0) {
-                    strncpy(os_version, "ArkOS4Clone", max_len - 1);
+                    strncpy(os_version, "ArkOS", max_len - 1);
                 } else if (strcmp(os_version, "Debian GNU/Linux 13 (trixie)") == 0) {
-                    strncpy(os_version, "dArkOS4Clone", max_len - 1);
+                    strncpy(os_version, "dArkOS", max_len - 1);
                 } else {
                     strncpy(os_version, "NULL", max_len - 1);
                 }
