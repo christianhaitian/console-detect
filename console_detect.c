@@ -11,7 +11,7 @@
 
 #define MAX_LINE_LENGTH 256
 #define MAX_DEVICES 64
-#define CONFIG_FILE "/boot/.console"
+#define CONFIG_FILE "/home/ark/.config/.DEVICE"
 #define BOOT_INI_FILE "/boot/boot.ini"
 #define EXTLINUX_CONF_FILE "/boot/extlinux/extlinux.conf"
 #define OS_RELEASE_FILE "/etc/os-release"
@@ -157,6 +157,15 @@ static DeviceConfig device_configs[] = {
     {"rg43h",     "768p",   "dual",   "select", 0,     "mcu_led",  "auto",    "adc", 1},
     {"rg43v",     "768p",   "dual",   "mode",   0,     "mcu_led",  "auto",    "adc", 1},
     {"rg52mini",  "720p1280","dual",  "mode",   90,    "mcu_led",  "auto",    "adc", 1},
+    /*==================  rk3566  ===================================*/
+    {"rg353m",    "480p1280",   "dual",     "mode", 0,     "unsupported","auto", "gpio", 1},
+    {"rg353v",    "480p1280",   "dual",     "mode", 0,     "unsupported","auto", "gpio", 1},
+    {"rg503",     "544p1280",   "dual",     "thumbr", 0,   "unsupported","auto", "gpio", 1},
+    {"rk2023",    "480p1280",   "dual",     "thumbr", 0,     "unsupported","auto", "gpio", 1},
+    {"rgb30",     "720p1280",   "dual",     "thumbr", 0,     "unsupported","auto", "gpio", 1},
+    {"rgb20pro",  "600p1280",   "dual",     "thumbr", 0,     "unsupported","auto", "gpio", 1},
+    {"rg353m",    "480p1280",   "dual",     "mode", 0,     "unsupported","auto", "gpio", 1},
+    {"miniloong", "720p1280",   "single",   "mode", 270,   "gpio","auto",        "gpio", 1},
     /*==================  fallback  ===================================*/
     {"r36s",      "480p",   "dual",   "happy5", 0,    "unsupported","auto",    "gpio", 0},
     {NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0}
@@ -456,6 +465,10 @@ static int write_console_file(const char *device_name) {
     fp = fopen(CONFIG_FILE, "w");
     if (fp == NULL) {
         return -1;
+    }
+
+    for (char *p = device_name; *p; p++) {
+        *p = (char)tolower((unsigned char)*p);
     }
     
     fprintf(fp, "%s\n", device_name);
