@@ -12,7 +12,7 @@ A device information detection utility for the dArkOS project. It automatically 
 - Identifies LED type.
 - Retrieves OTG type (auto/manual).
 - Retrieves volume button type (ADC/GPIO).
-- Detects operating system version (ArkOS4Clone/dArkOS4Clone/NULL).
+- Detects operating system version (ArkOS/dArkOS/NULL).
 
 ## **Compilation**
 
@@ -60,7 +60,7 @@ Screen Rotation:   0 degrees
 LED Type:          unsupported
 OTG Type:          auto
 Volume Button:     adc
-OS Version:        ArkOS4Clone
+OS Version:        ArkOS
 =========================================
 ```
 
@@ -101,7 +101,7 @@ OS Version:        ArkOS4Clone
   "led_type": "unsupported",
   "otg_type": "auto",
   "volume_type": "adc",
-  "os_version": "ArkOS4Clone"
+  "os_version": "ArkOS"
 }
 ```
 
@@ -121,7 +121,7 @@ SCREEN_ROTATION=0
 LED_TYPE=unsupported
 OTG_TYPE=auto
 VOLUME_TYPE=adc
-OS_VERSION=ArkOS4Clone
+OS_VERSION=ArkOS
 ```
 
 These variables can be used in Shell scripts:
@@ -157,7 +157,7 @@ echo "Resolution: ${SCREEN_WIDTH}x${SCREEN_HEIGHT}"
 
 # Get operating system version only
 ./console_detect -V
-# Output: ArkOS4Clone
+# Output: ArkOS
 ```
 
 ## **Configuration File**
@@ -180,8 +180,8 @@ The program reads the `PRETTY_NAME` field from `/etc/os-release` to identify the
 
 | `PRETTY_NAME` Value                  | Output         |
 | ------------------------------------ | -------------- |
-| `Ubuntu 19.10`                       | `ArkOS4Clone`  |
-| `Debian GNU/Linux 13 (trixie)`       | `dArkOS4Clone` |
+| `Ubuntu 19.10`                       | `ArkOS`  |
+| `Debian GNU/Linux 13 (trixie)`       | `dArkOS` |
 | Other values                         | `NULL`         |
 | File does not exist or parsing fails | `Unknown`      |
 
