@@ -477,10 +477,6 @@ static int write_console_file(const char *device_name) {
         return -1;
     }
 
-    for (char *p = device_name; *p; p++) {
-        *p = (char)tolower((unsigned char)*p);
-    }
-    
     fprintf(fp, "%s\n", device_name);
     fclose(fp);
     
@@ -516,6 +512,11 @@ static int read_console_file(char *device_name, size_t max_len) {
         /* 直接读取设备名称 */
         strncpy(device_name, trimmed, max_len - 1);
         device_name[max_len - 1] = '\0';
+
+        /* Convert all alphabetic characters to lowercase */
+        for (char *p = device_name; *p; p++) {
+            *p = (char)tolower((unsigned char)*p);
+        }
         break;
     }
     
